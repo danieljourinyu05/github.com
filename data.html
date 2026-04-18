@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data News - Jou Yiu Lun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-50 text-zinc-900 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between">
+            <a href="index.html" class="text-sm text-zinc-500 hover:underline" data-i18n-key="back_home">← 回到首頁</a>
+            <div>
+                <button id="lang-zh" class="text-sm px-3 py-1 rounded hover:bg-zinc-100">繁中</button>
+                <button id="lang-zhcn" class="text-sm px-3 py-1 rounded hover:bg-zinc-100">简体</button>
+                <button id="lang-en" class="text-sm px-3 py-1 rounded hover:bg-zinc-100">EN</button>
+            </div>
+        </div>
+        <h1 class="text-4xl font-light mt-6 mb-8" data-i18n-key="data_heading">Data News</h1>
+
+    <div class="grid md:grid-cols-2 gap-8">
+        <a href="https://liucisophia0616-ui.github.io/ultrarun/" target="_blank" class="block group">
+            <img src="https://www.image2url.com/r2/default/images/1776517144937-5d9591d8-b2bf-471f-b1c9-c173c9835bd9.jpg" alt="ultrarun" class="w-full aspect-video object-cover rounded-xl group-hover:scale-105 transition-transform">
+            <p class="mt-4 text-lg font-light" data-i18n-key="data_article3">3,000公里的越限跑 從北京跑到香港，你需要知道什麼</p>
+        </a>
+        <div></div>
+    </div>
+
+    <p class="mt-12 text-zinc-500" data-i18n-key="more_notice">更多數據新聞內容會陸續新增。</p>
+    </div>
+    <script>
+        const translations = {
+            zh: {
+                back_home: '← 回到首頁',
+                data_heading: 'Data News',
+                data_article3: '3,000公里的越限跑 從北京跑到香港，你需要知道什麼',
+                more_notice: '更多數據新聞內容會陸續新增。'
+            },
+            zhcn: {
+                back_home: '← 回到首页',
+                data_heading: 'Data News',
+                data_article3: '3,000公里的越限跑 从北京跑到香港，你需要知道什么',
+                more_notice: '更多数据新闻内容会陆续新增。'
+            },
+            en: {
+                back_home: '← Back to home',
+                data_heading: 'Data News',
+                data_article3: 'A 3,000km Beijing to Hong Kong ultra run: What you need to know.',
+                more_notice: 'More data news content will be added soon.'
+            }
+        };
+
+        function applyTranslationsPage(lang) {
+            const map = translations[lang] || translations['en'];
+            document.querySelectorAll('[data-i18n-key]').forEach(el => {
+                const key = el.dataset.i18nKey;
+                if (!map[key]) return;
+                el.textContent = map[key];
+            });
+            localStorage.setItem('lang', lang);
+            const zhBtn = document.getElementById('lang-zh');
+            const zhcnBtn = document.getElementById('lang-zhcn');
+            const enBtn = document.getElementById('lang-en');
+            if (zhBtn) zhBtn.classList.toggle('font-bold', lang === 'zh');
+            if (zhcnBtn) zhcnBtn.classList.toggle('font-bold', lang === 'zhcn');
+            if (enBtn) enBtn.classList.toggle('font-bold', lang === 'en');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('lang');
+            const lang = saved || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'zh');
+            applyTranslationsPage(lang);
+            document.getElementById('lang-zh').addEventListener('click', () => applyTranslationsPage('zh'));
+            document.getElementById('lang-zhcn').addEventListener('click', () => applyTranslationsPage('zhcn'));
+            document.getElementById('lang-en').addEventListener('click', () => applyTranslationsPage('en'));
+        });
+    </script>
+</body>
+</html>

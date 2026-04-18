@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial News - Jou Yiu Lun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-50 text-zinc-900 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between">
+            <a href="index.html" class="text-sm text-zinc-500 hover:underline" data-i18n-key="back_home">← 回到首頁</a>
+            <div>
+                <button id="lang-zh" class="text-sm px-3 py-1 rounded hover:bg-zinc-100">繁中</button>
+                <button id="lang-zhcn" class="text-sm px-3 py-1 rounded hover:bg-zinc-100">简体</button>
+                <button id="lang-en" class="text-sm px-3 py-1 rounded hover:bg-zinc-100">EN</button>
+            </div>
+        </div>
+        <h1 class="text-4xl font-light mt-6 mb-8" data-i18n-key="financial_heading">Financial News</h1>
+
+    <!-- main content intentionally left blank; works will be added later -->
+    <p class="mt-12 text-zinc-500" data-i18n-key="more_notice">更多財經作品會在此展示。</p>
+    </div>
+    <script>
+        const translations = {
+            zh: {
+                back_home: '← 回到首頁',
+                financial_heading: 'Financial News',
+                fin_article1: '示例文章：市場分析與公司報導',
+                fin_article2: '示例文章：投資與經濟趨勢',
+                more_notice: '更多財經作品會在此展示。'
+            },
+            zhcn: {
+                back_home: '← 回到首页',
+                financial_heading: 'Financial News',
+                fin_article1: '示例文章：市场分析与公司报道',
+                fin_article2: '示例文章：投资与经济趋势',
+                more_notice: '更多财经作品会在此展示。'
+            },
+            en: {
+                back_home: '← Back to home',
+                financial_heading: 'Financial News',
+                fin_article1: 'Example: market analysis and company coverage',
+                fin_article2: 'Example: investing and economic trends',
+                more_notice: 'More financial pieces will be shown here.'
+            }
+        };
+
+        function applyTranslationsPage(lang) {
+            const map = translations[lang] || translations['en'];
+            document.querySelectorAll('[data-i18n-key]').forEach(el => {
+                const key = el.dataset.i18nKey;
+                if (!map[key]) return;
+                el.textContent = map[key];
+            });
+            localStorage.setItem('lang', lang);
+            const zhBtn = document.getElementById('lang-zh');
+            const zhcnBtn = document.getElementById('lang-zhcn');
+            const enBtn = document.getElementById('lang-en');
+            if (zhBtn) zhBtn.classList.toggle('font-bold', lang === 'zh');
+            if (zhcnBtn) zhcnBtn.classList.toggle('font-bold', lang === 'zhcn');
+            if (enBtn) enBtn.classList.toggle('font-bold', lang === 'en');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('lang');
+            const lang = saved || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'zh');
+            applyTranslationsPage(lang);
+            document.getElementById('lang-zh').addEventListener('click', () => applyTranslationsPage('zh'));
+            document.getElementById('lang-zhcn').addEventListener('click', () => applyTranslationsPage('zhcn'));
+            document.getElementById('lang-en').addEventListener('click', () => applyTranslationsPage('en'));
+        });
+    </script>
+</body>
+</html>
